@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Custom animations for tracked bus */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.6);
+  }
+}
+
+/* Custom bus icon styles */
+.custom-bus-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.custom-bus-icon div {
+  transition: all 0.3s ease;
+}
+
+.custom-bus-icon:hover div {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.5) !important;
+}
+
+.custom-university-icon {
+  background: transparent !important;
+  border: none !important;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Enhanced button styles */
+.btn-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Gradient backgrounds */
+.gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-bg-green {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.gradient-bg-blue {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
