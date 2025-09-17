@@ -281,7 +281,7 @@ export default function PassengerPage({ onLogout, onNavigate, availableBuses, se
             </div>
 
             {/* Interactive Map */}
-            <div className="bg-white rounded-xl shadow-sm p-6">
+            {/* <div className="bg-white rounded-xl shadow-sm p-6">
               <h2 className="text-lg font-semibold mb-4 flex items-center">
                 <span className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-3">
                   🗺️
@@ -297,7 +297,7 @@ export default function PassengerPage({ onLogout, onNavigate, availableBuses, se
                   <p className="text-sm text-gray-500 mt-2">Click on buses to see details and request rides</p>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Sidebar */}
@@ -328,20 +328,13 @@ export default function PassengerPage({ onLogout, onNavigate, availableBuses, se
 
             {/* Quick Actions */}
             <div className="bg-white rounded-xl shadow-sm p-6">
-              <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
+              <h3 className="text-lg font-semibold mb-4">Quick Action</h3>
               <div className="space-y-3">
-                <button className="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
-                  📍 Share Location
-                </button>
-                <button className="w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition-colors">
+                
+                <button className="w-full bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors">
                   🚨 Emergency
                 </button>
-                <button className="w-full bg-purple-500 text-white py-2 px-4 rounded-lg hover:bg-purple-600 transition-colors">
-                  📊 Trip History
-                </button>
-                <button className="w-full bg-orange-500 text-white py-2 px-4 rounded-lg hover:bg-orange-600 transition-colors">
-                  ⭐ Rate Driver
-                </button>
+                
               </div>
             </div>
 

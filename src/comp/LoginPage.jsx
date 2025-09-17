@@ -78,6 +78,20 @@ export default function LoginPage({ onLogin }) {
             required
           />
         </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Phone Number
+          </label>
+          <input
+            type="text"
+            name="phoneNumber"
+            value={credentials.phoneNumber}
+            onChange={handleInputChange}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+            placeholder="Enter your Phone Number"
+            required
+          />
+        </div>
 
         {/* Password Input */}
         <div>

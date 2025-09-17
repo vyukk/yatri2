@@ -82,7 +82,7 @@ export default function DriverPage({ onLogout, onNavigate, driverRoutes, setDriv
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center">
-                <span className="text-white font-bold">D</span>
+                <span className="text-white font-bold"></span>
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900">Driver Dashboard</h1>
@@ -184,7 +184,7 @@ export default function DriverPage({ onLogout, onNavigate, driverRoutes, setDriv
               )}
             </div>
 
-            {/* Passenger Requests */}
+{/*             
             <div className="bg-white rounded-xl shadow-sm p-6">
               <h2 className="text-lg font-semibold mb-4 flex items-center">
                 <span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3">
@@ -234,13 +234,14 @@ export default function DriverPage({ onLogout, onNavigate, driverRoutes, setDriv
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
+            </div> */}
+          </div> 
+        
 
-          {/* Sidebar */}
+          
           <div className="space-y-6">
-            {/* Driver Stats */}
-            <div className="bg-white rounded-xl shadow-sm p-6">
+            
+            {/* <div className="bg-white rounded-xl shadow-sm p-6">
               <h3 className="text-lg font-semibold mb-4">Today's Stats</h3>
               <div className="space-y-3">
                 <div className="flex justify-between">
@@ -260,12 +261,12 @@ export default function DriverPage({ onLogout, onNavigate, driverRoutes, setDriv
                   <span className="font-semibold">4.8 ⭐</span>
                 </div>
               </div>
-            </div>
+            </div> */}
 
             {/* Quick Actions */}
-            <div className="bg-white rounded-xl shadow-sm p-6">
+            {/* <div className="bg-white rounded-xl shadow-sm p-6">
               <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
-              <div className="space-y-3">
+              <div className="space-y-3">00
                 <button className="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
                   📍 Share Location
                 </button>
@@ -276,7 +277,7 @@ export default function DriverPage({ onLogout, onNavigate, driverRoutes, setDriv
                   🚨 Emergency Alert
                 </button>
               </div>
-            </div>
+            </div> */}
 
             {/* Active Routes */}
             <div className="bg-white rounded-xl shadow-sm p-6">
@@ -289,7 +290,7 @@ export default function DriverPage({ onLogout, onNavigate, driverRoutes, setDriv
                     <div key={route.id} className="p-3 bg-green-50 rounded-lg border border-green-200">
                       <div className="flex justify-between items-start">
                         <div>
-                          <p className="font-medium text-green-800">{route.start} → {route.end}</p>
+                          <p className="font-medium text-green-800">{route.start} - {route.end}</p>
                           <p className="text-sm text-green-600">Started: {route.startTime}</p>
                           <p className="text-sm text-green-600">Passengers: {route.passengers}/{route.capacity}</p>
                         </div>
@@ -304,26 +305,25 @@ export default function DriverPage({ onLogout, onNavigate, driverRoutes, setDriv
                 <p className="text-gray-500 text-sm">No active routes. Start a route to begin!</p>
               )}
             </div>
-
             {/* AI Route Optimization */}
             <div className="bg-white rounded-xl shadow-sm p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center">
-                🤖 AI Optimization
+              
               </h3>
               <div className="space-y-3">
                 <div className="p-3 bg-blue-50 rounded-lg">
                   <p className="text-sm text-blue-800">
-                    <strong>Route Suggestion:</strong> Take Highway 1 for 15% faster travel
+                    <strong></strong> 
                   </p>
                 </div>
                 <div className="p-3 bg-green-50 rounded-lg">
                   <p className="text-sm text-green-800">
-                    <strong>Fuel Efficiency:</strong> Optimal speed: 45-50 km/h
+                    <strong></strong> 
                   </p>
                 </div>
                 <div className="p-3 bg-yellow-50 rounded-lg">
                   <p className="text-sm text-yellow-800">
-                    <strong>Traffic Alert:</strong> Light congestion ahead in 2 km
+                    <strong></strong>  
                   </p>
                 </div>
               </div>
