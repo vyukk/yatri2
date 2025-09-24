@@ -3,13 +3,14 @@ import { useState } from "react";
 export default function LoginPage({ onLogin }) {
   const [credentials, setCredentials] = useState({
     username: "",
+    phoneNumber: "",
     password: "",
     userType: "passenger"
   });
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setCredentials(prev => ({
+    setCredentials((prev) => ({
       ...prev,
       [name]: value
     }));
@@ -17,9 +18,37 @@ export default function LoginPage({ onLogin }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simple validation - in real app, this would connect to backend
-    if (credentials.username && credentials.password) {
-      onLogin(credentials.userType === "passenger" ? "Passenger" : "Driver");
+
+    // Hardcoded Passenger credentials
+    const passengerCreds = {
+      username: "admin",
+      phoneNumber: "9999999999",
+      password: "admin123"
+    };
+
+    // Hardcoded Driver credentials
+    const driverCreds = {
+      username: "driver",
+      phoneNumber: "8888888888",
+      password: "driver123"
+    };
+
+    if (
+      credentials.userType === "passenger" &&
+      credentials.username === passengerCreds.username &&
+      credentials.phoneNumber === passengerCreds.phoneNumber &&
+      credentials.password === passengerCreds.password
+    ) {
+      onLogin("Passenger");
+    } else if (
+      credentials.userType === "driver" &&
+      credentials.username === driverCreds.username &&
+      credentials.phoneNumber === driverCreds.phoneNumber &&
+      credentials.password === driverCreds.password
+    ) {
+      onLogin("Driver");
+    } else {
+      alert(`❌ Invalid ${credentials.userType} credentials!`);
     }
   };
 
@@ -30,7 +59,9 @@ export default function LoginPage({ onLogin }) {
         <div className="w-20 h-20 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
           <span className="text-white text-3xl font-bold">Y</span>
         </div>
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">YATRI</h1>
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
+          YATRI
+        </h1>
         <p className="text-gray-600 text-sm">Real-Time Vehicle Tracking System</p>
         <p className="text-blue-500 text-xs mt-1">📍 Meerut City</p>
       </div>
@@ -46,7 +77,9 @@ export default function LoginPage({ onLogin }) {
                 ? "bg-white text-blue-600 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
             }`}
-            onClick={() => setCredentials(prev => ({ ...prev, userType: "passenger" }))}
+            onClick={() =>
+              setCredentials((prev) => ({ ...prev, userType: "passenger" }))
+            }
           >
             Passenger
           </button>
@@ -57,7 +90,9 @@ export default function LoginPage({ onLogin }) {
                 ? "bg-white text-green-600 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
             }`}
-            onClick={() => setCredentials(prev => ({ ...prev, userType: "driver" }))}
+            onClick={() =>
+              setCredentials((prev) => ({ ...prev, userType: "driver" }))
+            }
           >
             Driver
           </button>
@@ -78,6 +113,8 @@ export default function LoginPage({ onLogin }) {
             required
           />
         </div>
+
+        {/* Phone Input */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Phone Number
@@ -118,34 +155,10 @@ export default function LoginPage({ onLogin }) {
               : "bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700"
           } shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all`}
         >
-          Login as {credentials.userType === "passenger" ? "Passenger" : "Driver"}
+          Login as{" "}
+          {credentials.userType === "passenger" ? "Passenger" : "Driver"}
         </button>
       </form>
-
-      {/* Demo Access */}
-      <div className="mt-6 pt-6 border-t border-gray-200">
-        <p className="text-center text-sm text-gray-500 mb-3">Quick Demo Access</p>
-        <div className="grid grid-cols-1 gap-2">
-          <button
-            onClick={() => onLogin("Passenger")}
-            className="bg-blue-100 text-blue-700 py-2 px-3 rounded-lg text-sm font-medium hover:bg-blue-200 transition-colors"
-          >
-            Demo Passenger
-          </button>
-          <button
-            onClick={() => onLogin("Driver")}
-            className="bg-green-100 text-green-700 py-2 px-3 rounded-lg text-sm font-medium hover:bg-green-200 transition-colors"
-          >
-            Demo Driver
-          </button>
-          <button
-            onClick={() => onLogin("Tracker")}
-            className="bg-purple-100 text-purple-700 py-2 px-3 rounded-lg text-sm font-medium hover:bg-purple-200 transition-colors"
-          >
-            View Transport Tracker
-          </button>
-        </div>
-      </div>
 
       {/* Features Preview */}
       <div className="mt-6 pt-6 border-t border-gray-200">
